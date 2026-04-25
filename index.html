@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психологическая памятка: безопасный ИИ</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем библиотеку для генерации PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<div class="container" id="printArea">
+    <div class="theme-switch-wrapper">
+        <span class="theme-switch-label">🌙 Тёмная тема</span>
+        <label class="theme-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider round"></span>
+        </label>
+    </div>
+
+    <div class="card" id="app">
+        <h1>🧠 Психологический навигатор</h1>
+        <div class="badge">Осознанное общение с ИИ — версия 3.0</div>
+
+        <div id="content">
+            <!-- сюда подставляются вопросы -->
+        </div>
+
+        <div id="riskScoreDisplay" class="risk-score" style="display: none;">
+            📊 <strong>Ваш уровень риска:</strong> <span id="riskValue">0</span>/100
+            <div class="risk-bar-container">
+                <div id="riskBar" class="risk-bar"></div>
+            </div>
+            <div id="riskComment"></div>
+        </div>
+
+        <div class="stop-list">
+            <h3>⛔ Стоп-лист (красные флаги)</h3>
+            <ul>
+                <li>❓ Кажется, что ИИ понимает меня лучше людей</li>
+                <li>❓ Предпочитаю бота живому разговору</li>
+                <li>❓ Тревога или пустота, если ИИ недоступен</li>
+                <li>❓ Сплю / учусь меньше из‑за общения с ИИ</li>
+            </ul>
+            <p style="margin-top: 12px;"><strong>⚠️ Если узнали себя → закройте чат, перерыв 24 часа, поговорите с живым человеком.</strong></p>
+        </div>
+
+        <div class="action-buttons">
+            <button class="reset" id="resetBtn">⟳ Начать заново</button>
+            <button class="pdf-btn" id="pdfBtn">📄 Скачать результат (PDF)</button>
+        </div>
+        <footer>Памятка-навигатор: отвечайте честно — получите совет</footer>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

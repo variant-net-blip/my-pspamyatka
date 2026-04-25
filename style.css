@@ -1,0 +1,280 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ----- Светлая тема (по умолчанию) ----- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+}
+
+.container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Переключатель темы */
+.theme-switch-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.theme-switch-label {
+    font-size: 0.85rem;
+    color: #2c5a74;
+}
+
+body.dark .theme-switch-label {
+    color: #aac8e0;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #2c7da0;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Карточка */
+.card {
+    background: white;
+    border-radius: 28px;
+    box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+    padding: 30px 28px 40px;
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark .card {
+    background: #1e2f3a;
+    color: #e0e8f0;
+    box-shadow: 0 20px 35px -10px rgba(0,0,0,0.4);
+}
+
+h1 {
+    font-size: 1.9rem;
+    color: #1a2c3e;
+    margin-bottom: 8px;
+}
+
+body.dark h1 {
+    color: #c4def5;
+}
+
+.badge {
+    background: #d9eafb;
+    color: #0c4e6e;
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+body.dark .badge {
+    background: #2c4a60;
+    color: #c4def5;
+}
+
+.question {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0b2b3b;
+    margin: 20px 0 16px;
+    line-height: 1.3;
+    white-space: pre-line;
+}
+
+body.dark .question {
+    color: #d4eaff;
+}
+
+.btn-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 25px 0 15px;
+}
+
+button {
+    background: #ffffff;
+    border: 2px solid #2c7da0;
+    padding: 12px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #1e5a7a;
+}
+
+body.dark button {
+    background: #2c4a60;
+    border-color: #5fa3c0;
+    color: #d4eaff;
+}
+
+button:hover {
+    background: #2c7da0;
+    color: white;
+    transform: scale(0.97);
+    border-color: #2c7da0;
+}
+
+/* Шкала риска */
+.risk-score {
+    background: #eef3fc;
+    border-radius: 20px;
+    padding: 15px 20px;
+    margin: 20px 0;
+    font-size: 0.95rem;
+}
+
+body.dark .risk-score {
+    background: #2a4050;
+    color: #d4eaff;
+}
+
+.risk-bar-container {
+    background: #cbdbe0;
+    border-radius: 15px;
+    height: 12px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.risk-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 15px;
+    transition: width 0.5s;
+}
+
+.risk-bar.low { background: #2ecc71; }
+.risk-bar.medium { background: #f39c12; }
+.risk-bar.high { background: #e74c3c; }
+
+.stop-list {
+    background: #ffefed;
+    border-left: 6px solid #c7362b;
+    padding: 18px 20px;
+    border-radius: 20px;
+    margin: 30px 0 20px;
+}
+
+body.dark .stop-list {
+    background: #3a2a28;
+    border-left-color: #e76b5e;
+    color: #ffdad5;
+}
+
+.stop-list h3 {
+    color: #b13b30;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+body.dark .stop-list h3 {
+    color: #ff9e8f;
+}
+
+.stop-list ul {
+    margin-left: 20px;
+    color: #a1423a;
+}
+
+body.dark .stop-list ul {
+    color: #ffb0a5;
+}
+
+/* Кнопки действий */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.reset, .pdf-btn {
+    background: none;
+    border: 2px solid #2c7da0;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+.pdf-btn {
+    border-color: #27ae60;
+    color: #27ae60;
+}
+
+.pdf-btn:hover {
+    background: #27ae60;
+    color: white;
+}
+
+.reset:hover {
+    background: #2c7da0;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #5a6e7c;
+    font-size: 0.85rem;
+}
+
+body.dark footer {
+    color: #8aaec0;
+}
